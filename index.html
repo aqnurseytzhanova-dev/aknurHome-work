@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .burger-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 250px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+            padding: 20px;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .burger-menu p {
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        .burger-menu.active {
+            left: 0;
+        }
+
+        .shorts-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .short {
+            min-width: 160px;
+            height: 280px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .short img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .short p {
+            position: absolute;
+            bottom: 0;
+            margin: 0;
+            padding: 8px;
+            font-size: 13px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+    </style>
+
+</head>
+<body style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+    <div id="burgerMenu" class="burger-menu">
+        <p>Музыка</p>
+        <p>Видеоигры</p>
+        <p>Спорт</p>
+        <p>Творческая студия YouTube</p>
+        <p>YouTube Music</p>
+        <p>YouTube Детям</p>
+    </div>
+
+    <header style="display: flex;justify-content: space-between; align-items: center;">
+        <div class="youtube" style="display: flex; align-items: center; gap: 5px;">
+            <img src="youtube.png" width="30px">
+            <h3>YouTube</h3>
+        </div>
+
+        <div id="searchBox" style="display:none;">
+            <input type="text" placeholder="Search..." style="padding:6px 10px; border-radius:20px; border:1px solid #ccc;">
+        </div>
+
+        <img src="search-interface-symbol.png" width="20px" height="20px" id="searchBtn"style="cursor:pointer;">
+    </header>
+
+    <hr style="background-color: rgb(237, 237, 237);">
+    <div class="header" style="display: flex; justify-content: space-around;">
+        <img src="safari.png" width="30px" id="burgerBtn">
+        <button data-filter="all" style="background-color: black; color: white; border-radius: 5px; border: none;">Все</button>
+        <button data-filter="music" style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Музыка</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Видеоигры</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Джемы</button>
+        <button data-filter="podcast" style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Подкасты</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Сейчас в эфеире</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Minecraft</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Анимация</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Экшен и приключения</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Кулинария</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Недавно опубликованные</button>
+        <button style="background-color: rgb(237, 237, 237); color: black; border-radius: 5px; border: none;">Просмотрено</button>
+    </div>
+    <hr>
+    <div class="column" style="display: grid; grid-template-columns: repeat(4, 300px); justify-content: space-around;">
+        <div class="first">
+            <img src="Снимок экрана 2026-02-04 в 19.38.41.png" width="300px" style="border-radius: 10px; height: 180px;">
+            <div class="img-near-words" style="display: flex;align-items: flex-start;gap: 10px;margin-top: 8px;">
+                <img src="https://yt3.ggpht.com/ytc/AIdro_mPFVsxROj1dOtTWc9iNBwDYV4z42Q8LPokBSewiW9pCSg=s68-c-k-c0x00ffffff-no-rj" style="border-radius: 50%; width: 30px;">
+                <div class="words">
+                    <p><b>JavaScript Full Course for free</b></p>
+                    <p>Bro Code</p>
+                    <p>
+                       <span style="background-color:#ededed;color:green;padding:2px;border-radius:2px;">
+                            Сбор средств
+                       </span>
+                            4,7 млн просмотров · 2 года назад
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="second">
+            <img src="Снимок экрана 2026-02-04 в 19.38.01.png" width="300px" style="border-radius: 10px;">
+            <div class="img-near-words" style="display: flex;align-items: flex-start;gap: 10px;margin-top: 8px;">
+                <img src="https://yt3.ggpht.com/rhibxHMYX7stOQKUvclm1NT-4LOt6YJ0zseQx7SAuOY8_Mr8WLq0QDPdV-UM99yxE8I14IST=s68-c-k-c0x00ffffff-no-rj" style="border-radius: 50%; width: 30px;">
+                <div class="words">
+                    <p><b>JavaScript Full Course for free</b></p>
+                    <p>Bro Code</p>
+                    <p>
+                       <span style="background-color:#ededed;color:green;padding:2px;border-radius:2px;">
+                            Сбор средств
+                       </span>
+                            4,7 млн просмотров · 2 года назад
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="third">
+            <img src="Снимок экрана 2026-02-04 в 19.38.23.png" width="300px" style="border-radius: 10px;">
+            <div class="img-near-words" style="display: flex;align-items: flex-start;gap: 10px;margin-top: 8px;">
+                <img src="https://yt3.ggpht.com/42jSHHZmJe9rptihPoPps6Nfm-uaWgXKvhaEwNpgEbMc62_efdrcISCSj8d2f0aS_uSb3a_5=s68-c-k-c0x00ffffff-no-rj" style="border-radius: 50%; width: 30px;">
+                <div class="words">
+                    <p><b>JavaScript Full Course for free</b></p>
+                    <p>Bro Code</p>
+                    <p>
+                       <span style="background-color:#ededed;color:green;padding:2px;border-radius:2px;">
+                            Сбор средств
+                       </span>
+                            4,7 млн просмотров · 2 года назад
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fourth">
+            <img src="https://i.ytimg.com/vi/NIeWpsCJJas/hq720.jpg?sqp=-oaymwEcCK4FEIIDSEbyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAdEVj33rhmbckiNXPT5-tSYk9AwQ" width="300px" style="border-radius: 10px;">
+            <div class="img-near-words" style="display: flex;align-items: flex-start;gap: 10px;margin-top: 8px;">
+                <img src="https://yt3.ggpht.com/gQzghNl2U0LEQE1Kj19mkUtYUodjUwBviBeHckvqRvP3Xc66xOw_HxOGSAU1Xq3Uew4mLkzqNy0=s88-c-k-c0x00ffffff-no-rj" style="border-radius: 50%; width: 30px;">
+                <div class="words">
+                    <p><b>JavaScript Full Course for free</b></p>
+                    <p>Bro Code</p>
+                    <p>
+                       <span style="background-color:#ededed;color:green;padding:2px;border-radius:2px;">
+                            Сбор средств
+                       </span>
+                            4,7 млн просмотров · 2 года назад
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shorts-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <div class="shorts" style="display: flex;">
+            <span class="yt-icon-shape ytSpecIconShapeHost"><div style="width: 100%; height: 100%; display: block; fill: currentcolor;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" focusable="false" aria-hidden="true" style="pointer-events: none; display: inherit; width: 100%; height: 100%;">
+            <path d="m19.45,3.88c1.12,1.82.48,4.15-1.42,5.22l-1.32.74.94.41c1.36.58,2.27,1.85,2.35,3.27.08,1.43-.68,2.77-1.97,3.49l-8,4.47c-1.91,1.06-4.35.46-5.48-1.35-1.12-1.82-.48-4.15,1.42-5.22l1.33-.74-.94-.41c-1.36-.58-2.27-1.85-2.35-3.27-.08-1.43.68-2.77,1.97-3.49l8-4.47c1.91-1.06,4.35-.46,5.48,1.35Z" fill="#f03"></path>
+            <path d="m10,15l5-3-5-3v6Z" fill="#fff"></path>
+            </svg></div></span>
+            <p><b>Shorts</b></p>
+        </div>
+        <img src="dots.png" width="20px" height="20px">
+    </div>
+
+    <div class="shorts-container">
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/GHRE-qyHHog/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDImOjJ7UoeGQMqR3KNfWM772pRUQ&usqp=CCk">
+            <p>Jajanan Sering Kubeli & Bagi Bersama Sahabat</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/doNJi_YV_ro/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLA0mp-1jyOOptdnNd5YE2sFzYB-4g&usqp=CCk">
+            <p>#қопжасаровы</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/qUQFyLY3by0/oardefault.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAZFgrZOFHA5zAM7RlpSkwc0CNbGA&usqp=CCk">
+            <p>Ranking The Best Color Mixing Makeup Trend</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/kt7zZHJUAog/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBR9__uZlVnGmOMFjFYu9cQNpLMoQ&usqp=CCk">
+            <p>Вот как правильно ухаживать за своими…</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/4PK8N2gvias/oardefault.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBD1hfdvmJIDlhYptAVY7jhUAJf9w&usqp=CCk">
+            <p>An immersive process of making strawberry…</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/ShShW0hpZRA/oardefault.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBLp2ftqT5u8MusJLAyfsCU4VEP8w&usqp=CCk">
+            <p>ROBLOX 99 NIGHTS IN THE FOREST</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/Q4LVFsQNnTY/oardefault.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCDxEjgDHQnC2h6_wq-QX3LzPMc-Q&usqp=CCk">
+            <p>Макияж на вечеринку, Видео из архива, ...</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/TayfY-TWZ8s/oar2.jpg?sqp=-oaymwEdCKcDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCqKEmnyZmpsJg7Za-J2IhgE1UBtA&usqp=CCk">
+            <p>Кунделікті адеттер #казакша #shorts</p>
+        </div>
+    </div>
+
+    <div class="shorts-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <div class="shorts" style="display: flex;">
+            <span class="yt-icon-shape ytSpecIconShapeHost"><div style="width: 100%; height: 100%; display: block; fill: currentcolor;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" focusable="false" aria-hidden="true" style="pointer-events: none; display: inherit; width: 100%; height: 100%;">
+            <path d="m19.45,3.88c1.12,1.82.48,4.15-1.42,5.22l-1.32.74.94.41c1.36.58,2.27,1.85,2.35,3.27.08,1.43-.68,2.77-1.97,3.49l-8,4.47c-1.91,1.06-4.35.46-5.48-1.35-1.12-1.82-.48-4.15,1.42-5.22l1.33-.74-.94-.41c-1.36-.58-2.27-1.85-2.35-3.27-.08-1.43.68-2.77,1.97-3.49l8-4.47c1.91-1.06,4.35-.46,5.48,1.35Z" fill="#f03"></path>
+            <path d="m10,15l5-3-5-3v6Z" fill="#fff"></path>
+            </svg></div></span>
+            <p><b>Shorts</b></p>
+        </div>
+        <img src="dots.png" width="20px" height="20px">
+    </div>
+
+    <div class="shorts-container">
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/d6Qvc8H-mks/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDX6JYBMcDuLcAa2dsyvQm0f3ACNg&usqp=CCk">
+            <p>Jajanan Sering Kubeli & Bagi Bersama Sahabat</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/doNJi_YV_ro/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLA0mp-1jyOOptdnNd5YE2sFzYB-4g&usqp=CCk">
+            <p>#қопжасаровы</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/-as1Gv3ly4Y/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAjztargqCRZ4xJ66-aTIae8C-P1g&usqp=CCk">
+            <p>Ranking The Best Color Mixing Makeup Trend</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/fB6OvLCOFH4/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLBF7RtKh3i0swlgier8T8ic3OzkZw&usqp=CCk">
+            <p>Вот как правильно ухаживать за своими…</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/OYUVVoAazlU/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLByq_Tbi-QOSRkYdjFISw2scD9yEw&usqp=CCk">
+            <p>An immersive process of making strawberry…</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/PcAd64Tjeos/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLCCsCQVMSTnOsl06jXB6zyhqyW9SA&usqp=CCk">
+            <p>ROBLOX 99 NIGHTS IN THE FOREST</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/us-G2zgXfZg/oardefault.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLD4rjrKI_B72C05xViDJ0T0yfCRzw&usqp=CCk">
+            <p>Макияж на вечеринку, Видео из архива, ...</p>
+        </div>
+
+        <div class="short">
+            <img src="https://i.ytimg.com/vi/ncGbPiawnCQ/oar2.jpg?sqp=-oaymwEdCJUDENAFSEaQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAGR1fpTnI7slLvIgT6AgDFiBi8Rg&usqp=CCk">
+            <p>Кунделікті адеттер #казакша #shorts</p>
+        </div>
+    </div>
+
+</body>
+<script>
+    const burgerBtn = document.getElementById("burgerBtn");
+    const burgerMenu = document.getElementById("burgerMenu");
+
+    burgerBtn.addEventListener("click", () => {
+        burgerMenu.classList.toggle("active");
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!burgerMenu.contains(e.target) && e.target !== burgerBtn) {
+            burgerMenu.classList.remove("active");
+        }
+    });
+
+    searchBtn.addEventListener("click", () => {
+        searchBox.style.display = "block";
+        searchBox.querySelector("input").focus();
+    });
+
+</script>
+</html>
